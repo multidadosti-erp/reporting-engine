@@ -36,20 +36,20 @@ class TestReport(common.TransactionCase):
         # Typical call from WebUI with wizard
         objs = self.xlsx_report._get_objs_for_report(
             False, {"context": {"active_ids": self.docs.ids}})
-        self.assertEquals(objs, self.docs)
+        self.assertEqual(objs, self.docs)
 
         # Typical call from within code not to report_action
         objs = self.xlsx_report.with_context(
             active_ids=self.docs.ids)._get_objs_for_report(False, False)
-        self.assertEquals(objs, self.docs)
+        self.assertEqual(objs, self.docs)
 
         # Typical call from WebUI
         objs = self.xlsx_report._get_objs_for_report(
             self.docs.ids,
             {"data": [self.report_name, self.report.report_type]}
         )
-        self.assertEquals(objs, self.docs)
+        self.assertEqual(objs, self.docs)
 
         # Typical call from render
         objs = self.xlsx_report._get_objs_for_report(self.docs.ids, {})
-        self.assertEquals(objs, self.docs)
+        self.assertEqual(objs, self.docs)
